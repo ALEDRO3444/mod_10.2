@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator-card">
+
+            <!-- HEADER MÉDICO -->
+            <div class="header">
+                <!-- Icono médico SVG monocromático -->
+                <svg class="medical-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10
+                             10-4.48 10-10S17.52 2 12 2zm1 17h-2v-6H7v-2h4V7h2v4h4v2h-4v6z"/>
+                </svg>
+                <h1>Calculadora de IMC</h1>
+                <p class="subtitle">Herramienta de evaluación médica básica</p>
+            </div>
+
+            <form id="imcForm">
+                <!-- PESO -->
+                <div class="form-group">
+                    <label for="peso">Peso (kg)</label>
+                    <input type="number" id="peso" placeholder="Ej: 70" min="1" max="300" step="0.1" required>
+                    <span class="error-message"></span>
+                </div>
+
+                <!-- ALTURA -->
+                <div class="form-group">
+                    <label for="altura">Altura (cm)</label>
+                    <input type="number" id="altura" placeholder="Ej: 170" min="50" max="250" step="0.1" required>
+                    <span class="error-message"></span>
+                </div>
+
+                <!-- EDAD -->
+                <div class="form-group">
+                    <label for="edad">Edad (años)</label>
+                    <input type="number" id="edad" placeholder="Ej: 25" min="1" max="120" required>
+                    <span class="error-message"></span>
+                </div>
+
+                <!-- SEXO -->
+                <div class="form-group">
+                    <label>Sexo</label>
+                    <div class="radio-group">
+
+                        <label class="radio-card">
+                            <input type="radio" name="sexo" value="masculino" checked>
+                            <!-- Hombre SVG -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M16 2h6v6h-2V5.41l-4.29 4.3
+                                a7 7 0 11-1.42-1.42L18.59 4H16V2z"/>
+                            </svg>
+                            <span>Masculino</span>
+                        </label>
+
+                        <label class="radio-card">
+                            <input type="radio" name="sexo" value="femenino">
+                            <!-- Mujer SVG -->
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2a7 7 0 00-1 13.92V19H8v2h3v3h2v-3h3v-2h-3v-3.08
+                                A7 7 0 0012 2z"/>
+                            </svg>
+                            <span>Femenino</span>
+                        </label>
+
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-calculate">Calcular IMC</button>
+            </form>
+
+            <!-- RESULTADO -->
+            <section class="result-section" id="resultSection" style="display:none">
+                <h2>Resultado Clínico</h2>
+
+                <div class="imc-display">
+                    <div id="imcValue">0.0</div>
+                    <div id="imcCategory">-</div>
+                </div>
+
+                <div class="recommendations">
+                    <h3>Recomendación Médica</h3>
+                    <p id="recommendationText"></p>
+                </div>
+            </section>
+
+            <!-- HISTORIAL -->
+            <section class="history-section">
+                <h2>Historial</h2>
+                <div id="historyList">
+                    <p class="empty-history">No hay cálculos previos</p>
+                </div>
+                <button id="clearHistoryBtn" style="display:none" class="btn-clear-history">
+                    Limpiar Historial
+                </button>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
